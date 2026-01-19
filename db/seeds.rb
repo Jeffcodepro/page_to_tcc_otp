@@ -7,3 +7,10 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+# db/seeds.rb
+user = User.find_or_initialize_by(email: "jeffersonoliveira1212@gmail.com")
+user.password = "SenhaForte123"
+user.password_confirmation = "SenhaForte123"
+user.save!
+

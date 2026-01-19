@@ -1,4 +1,5 @@
 require "active_support/core_ext/integer/time"
+require "openssl"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -76,4 +77,20 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions
   config.action_controller.raise_on_missing_callback_actions = true
+
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    address:              "smtp.gmail.com",
+    port:                 587,
+    domain:               "gmail.com",
+    user_name:            ENV["GMAIL_USERNAME"],
+    password:             ENV["GMAIL_APP_PASSWORD"],
+    authentication:       :login,
+    enable_starttls_auto: true,
+
+    # ✅ equivalente ao "ssl: false" do Node (DEV-only):
+    openssl_verify_mode:  OpenSSL::SSL::VERIFY_NONE,
+    ssl_context_params:   { verify_mode: OpenSSL::SSL::VERIFY_NONE }
+  }
+
 end
